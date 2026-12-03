@@ -71,7 +71,7 @@ export default function CheckoutPage() {
         grandTotal,
         fullAddress,
         form.phone,
-        form.paymentMethod === 'upi' ? 'UPI Payment' : form.paymentMethod === 'card' ? 'Credit/Debit Card' : 'Cash on Delivery'
+        'Cash on Delivery'
       );
       setOrderId(order.id);
       clearCart();
@@ -171,25 +171,23 @@ export default function CheckoutPage() {
                 {/* Payment */}
                 <div className="card">
                   <div className="card-body">
-                    <h3 style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1.1rem', marginBottom: 20 }}>💳 Payment Method</h3>
+                    <h3 style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1.1rem', marginBottom: 20 }}>💵 Payment Method</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                      {[['cod', '💵 Cash on Delivery', 'Pay when order arrives'], ['upi', '📱 UPI Payment', 'Google Pay, PhonePe, Paytm'], ['card', '💳 Credit/Debit Card', 'Visa, Mastercard, RuPay']].map(([v, label, sub]) => (
-                        <label key={v} style={{
-                          display: 'flex', alignItems: 'center', gap: 14,
-                          padding: '14px 16px',
-                          border: `2px solid ${form.paymentMethod === v ? 'var(--primary)' : 'var(--border)'}`,
-                          borderRadius: 'var(--radius-md)',
-                          cursor: 'pointer',
-                          background: form.paymentMethod === v ? 'var(--primary-bg)' : 'transparent',
-                          transition: 'var(--transition)',
-                        }}>
-                          <input type="radio" name="payment" value={v} checked={form.paymentMethod === v} onChange={() => setForm({ ...form, paymentMethod: v })} style={{ accentColor: 'var(--primary)' }} />
-                          <div>
-                            <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text)' }}>{label}</div>
-                            <div style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>{sub}</div>
-                          </div>
-                        </label>
-                      ))}
+                      <label style={{
+                        display: 'flex', alignItems: 'center', gap: 14,
+                        padding: '14px 16px',
+                        border: '2px solid var(--primary)',
+                        borderRadius: 'var(--radius-md)',
+                        cursor: 'pointer',
+                        background: 'var(--primary-bg)',
+                        transition: 'var(--transition)',
+                      }}>
+                        <input type="radio" name="payment" value="cod" checked readOnly style={{ accentColor: 'var(--primary)' }} />
+                        <div>
+                          <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text)' }}>💵 Cash on Delivery</div>
+                          <div style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>Pay with cash when your order arrives</div>
+                        </div>
+                      </label>
                     </div>
                   </div>
                 </div>

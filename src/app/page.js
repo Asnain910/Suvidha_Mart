@@ -82,7 +82,7 @@ export default function HomePage() {
               {[
                 { icon: '🚚', title: 'Free Delivery', sub: 'On all orders above ₹1,000' },
                 { icon: '↩️', title: 'Easy Returns', sub: '7-day return policy' },
-                { icon: '🔒', title: 'Secure Payment', sub: 'UPI, Cards, Wallets' },
+                { icon: '💵', title: 'Cash on Delivery', sub: 'Pay when order arrives' },
                 { icon: '🌿', title: 'Fresh Guarantee', sub: '100% fresh or refund' },
                 { icon: '🕐', title: '60 Min Delivery', sub: 'Express delivery available' },
               ].map((s, i) => (

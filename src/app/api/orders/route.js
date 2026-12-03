@@ -109,7 +109,7 @@ export async function POST(request) {
       total,
       address,
       phone,
-      paymentMethod: paymentMethod || 'Cash on Delivery',
+      paymentMethod: 'Cash on Delivery',
       status: 'pending',
       isDemo: false,
     });
