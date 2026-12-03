@@ -78,6 +78,25 @@ export async function POST(request) {
       );
     }
 
+    const MIN_ORDER_AMOUNT = 1000;
+    const itemsSubtotal = items.reduce(
+      (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0),
+      0
+    );
+    const expectedDeliveryFee = itemsSubtotal >= 299 ? 0 : 49;
+    const expectedTax = Math.round(itemsSubtotal * 0.05);
+    const expectedGrandTotal = itemsSubtotal + expectedDeliveryFee + expectedTax;
+
+    if (Number(total) <= MIN_ORDER_AMOUNT || expectedGrandTotal <= MIN_ORDER_AMOUNT) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Orders are only accepted for amounts above ₹${MIN_ORDER_AMOUNT}. Your current order total is ₹${Number(total)}.`,
+        },
+        { status: 400 }
+      );
+    }
+
     const resolvedUserId = auth?.id || userId || 'guest';
     const resolvedCustomerName = auth?.name || customerName || 'Valued Customer';
 

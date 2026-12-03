@@ -11,11 +11,15 @@ export default function CartPage() {
   const { user } = useAuth();
   const router = useRouter();
 
+  const MIN_ORDER_AMOUNT = 1000;
   const deliveryFee = total >= 299 ? 0 : 49;
   const tax = Math.round(total * 0.05);
   const grandTotal = total + deliveryFee + tax;
+  const meetsMinOrder = grandTotal > MIN_ORDER_AMOUNT;
+  const amountNeeded = Math.max(0, MIN_ORDER_AMOUNT + 1 - grandTotal);
 
   const handleCheckout = () => {
+    if (!meetsMinOrder) return;
     if (!user) {
       router.push('/auth/login?redirect=/checkout');
     } else {
@@ -94,20 +98,24 @@ export default function CartPage() {
                 </div>
               ))}
 
-              {/* Free delivery notice */}
-              {total < 299 && (
-                <div style={{ background: 'var(--accent2-light)', border: '1px solid #FFE0B2', borderRadius: 'var(--radius-md)', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span>🚚</span>
-                  <span style={{ fontSize: '0.88rem', color: 'var(--accent2)', fontWeight: 600 }}>
-                    Add ₹{299 - total} more for FREE delivery!
-                  </span>
+              {/* Minimum order amount notice */}
+              {!meetsMinOrder ? (
+                <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 'var(--radius-md)', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span>⚠️</span>
+                    <span style={{ fontSize: '0.88rem', color: '#B91C1C', fontWeight: 600 }}>
+                      Only orders above ₹1,000 are accepted. Add ₹{amountNeeded} more to place your order!
+                    </span>
+                  </div>
+                  <Link href="/products" className="btn btn-sm" style={{ background: '#DC2626', color: '#fff', fontWeight: 600 }}>
+                    + Add Items
+                  </Link>
                 </div>
-              )}
-              {total >= 299 && (
+              ) : (
                 <div style={{ background: 'var(--primary-bg)', border: '1px solid var(--primary-lighter)', borderRadius: 'var(--radius-md)', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span>✅</span>
                   <span style={{ fontSize: '0.88rem', color: 'var(--primary)', fontWeight: 600 }}>
-                    You&apos;ve qualified for FREE delivery!
+                    Minimum order above ₹1,000 met — FREE delivery unlocked!
                   </span>
                 </div>
               )}
@@ -132,11 +140,19 @@ export default function CartPage() {
                   <span>₹{grandTotal}</span>
                 </div>
 
+                {!meetsMinOrder && (
+                  <p style={{ fontSize: '0.8rem', color: '#B91C1C', fontWeight: 600, marginTop: 12, textAlign: 'center', background: '#FEF2F2', padding: '8px 10px', borderRadius: 'var(--radius)', border: '1px solid #FECACA' }}>
+                    Minimum order must be above ₹1,000 (add ₹{amountNeeded} more)
+                  </p>
+                )}
+
                 <button
                   className="btn btn-primary btn-lg w-full mt-20"
                   onClick={handleCheckout}
+                  disabled={!meetsMinOrder}
+                  style={!meetsMinOrder ? { opacity: 0.55, cursor: 'not-allowed' } : {}}
                 >
-                  Proceed to Checkout →
+                  {meetsMinOrder ? 'Proceed to Checkout →' : `Add ₹${amountNeeded} more to Checkout`}
                 </button>
 
                 <div style={{ marginTop: 16, textAlign: 'center' }}>

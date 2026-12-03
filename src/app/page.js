@@ -80,7 +80,7 @@ export default function HomePage() {
           <div className="container" style={{ padding: '0 24px' }}>
             <div style={{ display: 'flex', gap: 0, overflowX: 'auto' }}>
               {[
-                { icon: '🚚', title: 'Free Delivery', sub: 'On orders over ₹299' },
+                { icon: '🚚', title: 'Free Delivery', sub: 'On all orders above ₹1,000' },
                 { icon: '↩️', title: 'Easy Returns', sub: '7-day return policy' },
                 { icon: '🔒', title: 'Secure Payment', sub: 'UPI, Cards, Wallets' },
                 { icon: '🌿', title: 'Fresh Guarantee', sub: '100% fresh or refund' },

@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useCart } from '@/context/CartContext';
@@ -33,9 +34,12 @@ export default function CheckoutPage() {
     }
   }, [items.length, success, router]);
 
+  const MIN_ORDER_AMOUNT = 1000;
   const deliveryFee = total >= 299 ? 0 : 49;
   const tax = Math.round(total * 0.05);
   const grandTotal = total + deliveryFee + tax;
+  const meetsMinOrder = grandTotal > MIN_ORDER_AMOUNT;
+  const amountNeeded = Math.max(0, MIN_ORDER_AMOUNT + 1 - grandTotal);
 
   const validate = () => {
     const e = {};
@@ -50,6 +54,10 @@ export default function CheckoutPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError('');
+    if (!meetsMinOrder) {
+      setSubmitError(`Only orders above ₹${MIN_ORDER_AMOUNT} are accepted. Please add ₹${amountNeeded} more to your cart.`);
+      return;
+    }
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setPlacing(true);
@@ -212,6 +220,22 @@ export default function CheckoutPage() {
                   <div className="divider" />
                   <div className="summary-row total"><span>Grand Total</span><span>₹{grandTotal}</span></div>
 
+                  {!meetsMinOrder && (
+                    <div style={{
+                      background: '#FEF2F2',
+                      border: '1px solid #FECACA',
+                      borderRadius: 'var(--radius)',
+                      padding: '10px 14px',
+                      color: '#B91C1C',
+                      fontSize: '0.84rem',
+                      fontWeight: 600,
+                      marginTop: 14,
+                    }}>
+                      ⚠️ Only orders above ₹1,000 are accepted. Add ₹{amountNeeded} more to place your order.{' '}
+                      <Link href="/products" style={{ textDecoration: 'underline', color: '#991B1B' }}>Shop more</Link>
+                    </div>
+                  )}
+
                   {submitError && (
                     <div style={{
                       background: 'var(--danger-light, #fee2e2)',
@@ -230,8 +254,13 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
-                  <button type="submit" className="btn btn-primary btn-lg w-full mt-20" disabled={placing}>
-                    {placing ? <><span className="spinner" style={{ width: 20, height: 20, borderWidth: 3 }} /> Placing Order...</> : '🎉 Place Order'}
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg w-full mt-20"
+                    disabled={placing || !meetsMinOrder}
+                    style={!meetsMinOrder ? { opacity: 0.55, cursor: 'not-allowed' } : {}}
+                  >
+                    {placing ? <><span className="spinner" style={{ width: 20, height: 20, borderWidth: 3 }} /> Placing Order...</> : meetsMinOrder ? '🎉 Place Order' : 'Order Must Be Above ₹1,000'}
                   </button>
                 </div>
               </div>
