@@ -1,6 +1,5 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
-import { INITIAL_USERS } from '@/lib/data';
 
 const AuthContext = createContext(null);
 
@@ -10,7 +9,7 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [adminUser, setAdminUser] = useState(null);
   const [adminToken, setAdminToken] = useState(null);
-  const [users, setUsers] = useState(INITIAL_USERS);
+  const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Centralized fetch for registered users from backend API
@@ -32,11 +31,12 @@ export function AuthProvider({ children }) {
       });
       const data = await res.json();
       if (data.success && Array.isArray(data.users)) {
-        setUsers(data.users);
+        const realUsers = data.users.filter((u) => !u.isDemo);
+        setUsers(realUsers);
         if (typeof window !== 'undefined') {
-          localStorage.setItem('sm_users', JSON.stringify(data.users));
+          localStorage.setItem('sm_users', JSON.stringify(realUsers));
         }
-        return data.users;
+        return realUsers;
       }
     } catch (e) {
       console.warn('Could not fetch users from backend API:', e.message);
@@ -55,7 +55,9 @@ export function AuthProvider({ children }) {
     if (savedUsers) {
       try {
         const parsed = JSON.parse(savedUsers);
-        if (Array.isArray(parsed) && parsed.length > 0) setUsers(parsed);
+        if (Array.isArray(parsed)) {
+          setUsers(parsed.filter((u) => !u.isDemo && !String(u.id).startsWith('u1') && !String(u.id).startsWith('u2') && !String(u.id).startsWith('u3')));
+        }
       } catch (e) {}
     }
 

@@ -1,11 +1,10 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
-import { INITIAL_ORDERS } from '@/lib/data';
 
 const OrderContext = createContext(null);
 
 export function OrderProvider({ children }) {
-  const [orders, setOrders] = useState(INITIAL_ORDERS);
+  const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Centralized load from backend API
@@ -20,11 +19,12 @@ export function OrderProvider({ children }) {
       });
       const data = await res.json();
       if (data.success && Array.isArray(data.orders)) {
-        setOrders(data.orders);
+        const realOrders = data.orders.filter((o) => !o.isDemo && !String(o.id).startsWith('ORD00'));
+        setOrders(realOrders);
         if (typeof window !== 'undefined') {
-          localStorage.setItem('sm_orders', JSON.stringify(data.orders));
+          localStorage.setItem('sm_orders', JSON.stringify(realOrders));
         }
-        return data.orders;
+        return realOrders;
       }
     } catch (e) {
       console.warn('Could not load orders from API, checking local cache:', e.message);
@@ -48,7 +48,9 @@ export function OrderProvider({ children }) {
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) setOrders(parsed);
+          if (Array.isArray(parsed)) {
+            setOrders(parsed.filter((o) => !o.isDemo && !String(o.id).startsWith('ORD00')));
+          }
         } catch (e) {}
       }
     }

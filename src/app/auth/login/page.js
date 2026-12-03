@@ -59,47 +59,6 @@ function LoginForm() {
         <h1 className="auth-title">Welcome Back! 👋</h1>
         <p className="auth-subtitle">Sign in to continue shopping</p>
 
-        {/* Demo Customer Quick Fill */}
-        <div style={{
-          background: '#F0FDF4',
-          border: '1px solid #BBF7D0',
-          borderRadius: 'var(--radius)',
-          padding: '10px 14px',
-          marginBottom: 20,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 8
-        }}>
-          <div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              👤 Demo Customer
-            </div>
-            <div style={{ fontSize: '0.8rem', color: '#15803D', marginTop: 2, fontWeight: 500 }}>
-              customer@suvidhamart.com / customer123
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setForm({ email: 'customer@suvidhamart.com', password: 'customer123' });
-              setError('');
-            }}
-            style={{
-              padding: '6px 12px',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              color: '#166534',
-              background: '#DCFCE7',
-              border: '1px solid #86EFAC',
-              borderRadius: 6,
-              cursor: 'pointer'
-            }}
-          >
-            Quick Fill
-          </button>
-        </div>
-
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label className="form-label">Email Address</label>

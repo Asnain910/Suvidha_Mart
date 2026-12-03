@@ -29,20 +29,6 @@ function OrderCard({ order, onExpand, expanded }) {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <p style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1rem', color: 'var(--text)' }}>#{order.id}</p>
-              {(order.isDemo || order.id?.startsWith('ORD00')) && (
-                <span style={{
-                  background: '#FEF3C7',
-                  color: '#92400E',
-                  border: '1px solid #FCD34D',
-                  fontSize: '0.65rem',
-                  fontWeight: 700,
-                  padding: '2px 7px',
-                  borderRadius: '10px',
-                  letterSpacing: '0.04em'
-                }}>
-                  DEMO ORDER
-                </span>
-              )}
             </div>
             <p style={{ fontSize: '0.78rem', color: 'var(--text3)', marginTop: 2 }}>
               {new Date(order.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })}
@@ -61,23 +47,6 @@ function OrderCard({ order, onExpand, expanded }) {
 
       {expanded && (
         <div style={{ borderTop: '1px solid var(--border)', padding: '20px' }}>
-          {(order.isDemo || order.id?.startsWith('ORD00')) && (
-            <div style={{
-              background: '#FEF3C7',
-              border: '1px solid #FCD34D',
-              borderRadius: 'var(--radius)',
-              padding: '8px 14px',
-              marginBottom: 16,
-              fontSize: '0.8rem',
-              color: '#92400E',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8
-            }}>
-              <span>🧪</span>
-              <span><strong>Demo Order:</strong> Sample demonstration order showing live order tracking and status updates.</span>
-            </div>
-          )}
           {/* Tracking */}
           <div className="tracking-steps">
             {STATUS_STEPS.map((step, i) => (

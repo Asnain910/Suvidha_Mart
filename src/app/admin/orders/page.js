@@ -95,21 +95,6 @@ export default function AdminOrdersPage() {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <p style={{ fontWeight: 700, color: 'var(--text)', fontFamily: 'Outfit' }}>#{order.id}</p>
-                      {(order.isDemo || order.id?.startsWith('ORD00')) && (
-                        <span style={{
-                          background: '#FEF3C7',
-                          color: '#92400E',
-                          border: '1px solid #FCD34D',
-                          fontSize: '0.65rem',
-                          fontWeight: 700,
-                          padding: '1px 6px',
-                          borderRadius: '10px',
-                          letterSpacing: '0.04em',
-                          textTransform: 'uppercase'
-                        }}>
-                          Demo
-                        </span>
-                      )}
                     </div>
                     <p style={{ fontSize: '0.75rem', color: 'var(--text3)' }}>
                       {new Date(order.createdAt).toLocaleString('en-IN', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })}
@@ -118,19 +103,6 @@ export default function AdminOrdersPage() {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <p style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)' }}>{order.customerName}</p>
-                      {(order.isDemo || order.customerName?.includes('Demo') || order.userId === 'u1' || order.userId === 'u2' || order.userId === 'u3') && (
-                        <span style={{
-                          background: '#F1F5F9',
-                          color: '#475569',
-                          border: '1px solid #CBD5E1',
-                          fontSize: '0.62rem',
-                          fontWeight: 600,
-                          padding: '1px 5px',
-                          borderRadius: '8px'
-                        }}>
-                          Demo User
-                        </span>
-                      )}
                     </div>
                     <p style={{ fontSize: '0.78rem', color: 'var(--text3)' }}>📞 {order.phone}</p>
                   </div>
@@ -146,23 +118,6 @@ export default function AdminOrdersPage() {
               {/* Expanded */}
               {expandedId === order.id && (
                 <div style={{ borderTop: '1px solid var(--border)', padding: 20 }}>
-                  {(order.isDemo || order.id?.startsWith('ORD00')) && (
-                    <div style={{
-                      background: '#FEF3C7',
-                      border: '1px solid #FCD34D',
-                      borderRadius: 'var(--radius)',
-                      padding: '8px 14px',
-                      marginBottom: 16,
-                      fontSize: '0.8rem',
-                      color: '#92400E',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8
-                    }}>
-                      <span>🧪</span>
-                      <span><strong>Demo Order:</strong> Preloaded sample order to demonstrate status updating, order details, and customer tracking.</span>
-                    </div>
-                  )}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 20 }}>
                     {/* Items */}
                     <div>

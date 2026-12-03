@@ -23,7 +23,10 @@ export async function GET(request) {
     }
     await autoSeedIfEmpty();
 
-    const users = await User.find({}).select('-password').sort({ createdAt: -1 }).lean();
+    const users = await User.find({
+      isDemo: { $ne: true },
+      email: { $nin: ['customer@suvidhamart.com', 'rahul@example.com', 'priya@example.com', 'amit@example.com'] },
+    }).select('-password').sort({ createdAt: -1 }).lean();
 
     const mapped = users.map((u) => ({
       ...u,

@@ -93,47 +93,6 @@ export default function AdminLoginPage() {
           </div>
         )}
 
-        {/* Quick Fill Box */}
-        <div style={{
-          background: '#f8fafc',
-          border: '1px solid #e2e8f0',
-          borderRadius: 'var(--radius, 8px)',
-          padding: '10px 14px',
-          marginBottom: 20,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 8
-        }}>
-          <div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              🛡️ Demo Credentials
-            </div>
-            <div style={{ fontSize: '0.8rem', color: '#0f172a', marginTop: 2, fontWeight: 500 }}>
-              admin@suvidhamart.com / admin123
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setForm({ email: 'admin@suvidhamart.com', password: 'admin123' });
-              setError('');
-            }}
-            style={{
-              padding: '6px 12px',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              color: '#0f172a',
-              background: '#e2e8f0',
-              border: '1px solid #cbd5e1',
-              borderRadius: 6,
-              cursor: 'pointer'
-            }}
-          >
-            Quick Fill
-          </button>
-        </div>
-
         <form onSubmit={handleSubmit}>
           <div className="form-group" style={{ marginBottom: 16 }}>
             <label className="form-label" style={{ color: '#334155', fontWeight: 600, fontSize: '0.85rem' }}>

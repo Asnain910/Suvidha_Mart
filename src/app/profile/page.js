@@ -70,21 +70,6 @@ export default function ProfilePage() {
                 <p style={{ fontSize: '0.85rem', color: 'var(--text3)', marginTop: 4 }}>{user.email}</p>
                 <div style={{ display: 'flex', gap: 6, justifyContent: 'center', marginTop: 10, flexWrap: 'wrap' }}>
                   <span className="pill">{user.role === 'admin' ? '🔧 Admin' : '👤 Customer'}</span>
-                  {(user.isDemo || user.name?.includes('Demo') || user.email === 'customer@suvidhamart.com' || user.id === 'u1') && (
-                    <span style={{
-                      background: '#FEF3C7',
-                      color: '#92400E',
-                      border: '1px solid #FCD34D',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      padding: '3px 10px',
-                      borderRadius: '12px',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.04em'
-                    }}>
-                      Demo Account
-                    </span>
-                  )}
                 </div>
 
                 <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -169,19 +154,6 @@ export default function ProfilePage() {
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                           <p style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)' }}>#{o.id}</p>
-                          {(o.isDemo || o.id?.startsWith('ORD00')) && (
-                            <span style={{
-                              background: '#FEF3C7',
-                              color: '#92400E',
-                              border: '1px solid #FCD34D',
-                              fontSize: '0.62rem',
-                              fontWeight: 700,
-                              padding: '1px 5px',
-                              borderRadius: '6px'
-                            }}>
-                              DEMO
-                            </span>
-                          )}
                         </div>
                         <p style={{ fontSize: '0.75rem', color: 'var(--text3)' }}>{o.items.length} items · {new Date(o.createdAt).toLocaleDateString('en-IN')}</p>
                       </div>

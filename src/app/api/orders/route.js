@@ -36,7 +36,11 @@ export async function GET(request) {
       });
     }
 
-    const orders = await Order.find(filter).sort({ createdAt: -1 }).lean();
+    const orders = await Order.find({
+      ...filter,
+      isDemo: { $ne: true },
+      id: { $nin: ['ORD001', 'ORD002', 'ORD003', 'ORD004'] },
+    }).sort({ createdAt: -1 }).lean();
 
     const mapped = orders.map((o) => ({
       ...o,

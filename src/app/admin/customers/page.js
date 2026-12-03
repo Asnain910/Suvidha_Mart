@@ -97,21 +97,6 @@ export default function AdminCustomersPage() {
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                               <p style={{ fontWeight: 600, color: 'var(--text)', fontSize: '0.9rem' }}>{u.name}</p>
-                              {(u.isDemo || u.name?.includes('Demo') || u.id === 'u1' || u.id === 'u2' || u.id === 'u3' || u.id === 'u1-alt') && (
-                                <span style={{
-                                  background: '#FEF3C7',
-                                  color: '#92400E',
-                                  border: '1px solid #FCD34D',
-                                  fontSize: '0.65rem',
-                                  fontWeight: 700,
-                                  padding: '1px 6px',
-                                  borderRadius: '10px',
-                                  textTransform: 'uppercase',
-                                  letterSpacing: '0.04em'
-                                }}>
-                                  Demo
-                                </span>
-                              )}
                             </div>
                             <p style={{ fontSize: '0.75rem', color: 'var(--text3)' }}>{u.email}</p>
                           </div>
@@ -158,21 +143,6 @@ export default function AdminCustomersPage() {
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, margin: '0 auto 4px' }}>
                       <h3 style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1.1rem' }}>{selectedUser.name}</h3>
-                      {(selectedUser.isDemo || selectedUser.name?.includes('Demo') || selectedUser.id === 'u1' || selectedUser.id === 'u2' || selectedUser.id === 'u3' || selectedUser.id === 'u1-alt') && (
-                        <span style={{
-                          background: '#FEF3C7',
-                          color: '#92400E',
-                          border: '1px solid #FCD34D',
-                          fontSize: '0.65rem',
-                          fontWeight: 700,
-                          padding: '2px 8px',
-                          borderRadius: '12px',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.04em'
-                        }}>
-                          Demo User
-                        </span>
-                      )}
                     </div>
                     <p style={{ fontSize: '0.85rem', color: 'var(--text3)' }}>{selectedUser.email}</p>
                   </div>
@@ -208,19 +178,6 @@ export default function AdminCustomersPage() {
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                           <p style={{ fontWeight: 600, fontSize: '0.88rem' }}>#{o.id}</p>
-                          {(o.isDemo || o.id?.startsWith('ORD00')) && (
-                            <span style={{
-                              background: '#FEF3C7',
-                              color: '#92400E',
-                              border: '1px solid #FCD34D',
-                              fontSize: '0.62rem',
-                              fontWeight: 700,
-                              padding: '1px 6px',
-                              borderRadius: '8px'
-                            }}>
-                              Demo
-                            </span>
-                          )}
                         </div>
                         <p style={{ fontSize: '0.75rem', color: 'var(--text3)' }}>{new Date(o.createdAt).toLocaleDateString('en-IN')}</p>
                       </div>

@@ -191,41 +191,11 @@ export default function AdminDashboard() {
               {recentOrders.map(order => (
                 <tr key={order.id}>
                   <td>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <strong style={{ color: 'var(--text)' }}>#{order.id}</strong>
-                      {(order.isDemo || order.id?.startsWith('ORD00')) && (
-                        <span style={{
-                          background: '#FEF3C7',
-                          color: '#92400E',
-                          border: '1px solid #FCD34D',
-                          fontSize: '0.62rem',
-                          fontWeight: 700,
-                          padding: '1px 5px',
-                          borderRadius: '8px'
-                        }}>
-                          DEMO
-                        </span>
-                      )}
-                    </div>
+                    <strong style={{ color: 'var(--text)' }}>#{order.id}</strong>
                   </td>
                   <td>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <p style={{ fontWeight: 600, color: 'var(--text)' }}>{order.customerName}</p>
-                        {(order.isDemo || order.customerName?.includes('Demo') || order.userId === 'u1' || order.userId === 'u2' || order.userId === 'u3') && (
-                          <span style={{
-                            background: '#F1F5F9',
-                            color: '#475569',
-                            border: '1px solid #CBD5E1',
-                            fontSize: '0.6rem',
-                            fontWeight: 600,
-                            padding: '1px 5px',
-                            borderRadius: '6px'
-                          }}>
-                            Demo User
-                          </span>
-                        )}
-                      </div>
+                      <p style={{ fontWeight: 600, color: 'var(--text)' }}>{order.customerName}</p>
                       <p style={{ fontSize: '0.75rem', color: 'var(--text3)' }}>{order.phone}</p>
                     </div>
                   </td>
