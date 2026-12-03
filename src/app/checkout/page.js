@@ -122,9 +122,12 @@ export default function CheckoutPage() {
                 {/* Delivery Details */}
                 <div className="card">
                   <div className="card-body">
-                    <h3 style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1.1rem', marginBottom: 20 }}>
+                    <h3 style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: '1.1rem', marginBottom: 6 }}>
                       📍 Delivery Details
                     </h3>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text3)', marginBottom: 18 }}>
+                      Dispatched from Suvidha Super Mall, Jawahar Nagar, Pathri, Maharashtra 431506
+                    </p>
                     <div className="form-grid">
                       <div className="form-group">
                         <label className="form-label">Full Name *</label>
@@ -139,18 +142,18 @@ export default function CheckoutPage() {
                     </div>
                     <div className="form-group">
                       <label className="form-label">Full Address *</label>
-                      <textarea className="form-input" rows={3} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} placeholder="House no, Street, Area..." />
+                      <textarea className="form-input" rows={3} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} placeholder="House no, Street, Area (e.g., Jawahar Nagar, Bandarwada Rd)..." />
                       {errors.address && <p className="form-error">{errors.address}</p>}
                     </div>
                     <div className="form-grid">
                       <div className="form-group">
                         <label className="form-label">City *</label>
-                        <input className="form-input" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} placeholder="City" />
+                        <input className="form-input" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} placeholder="e.g., Pathri" />
                         {errors.city && <p className="form-error">{errors.city}</p>}
                       </div>
                       <div className="form-group">
                         <label className="form-label">Pincode *</label>
-                        <input className="form-input" value={form.pincode} onChange={e => setForm({ ...form, pincode: e.target.value })} placeholder="6-digit pincode" maxLength={6} />
+                        <input className="form-input" value={form.pincode} onChange={e => setForm({ ...form, pincode: e.target.value })} placeholder="e.g., 431506" maxLength={6} />
                         {errors.pincode && <p className="form-error">{errors.pincode}</p>}
                       </div>
                     </div>

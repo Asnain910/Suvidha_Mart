@@ -29,7 +29,7 @@ export default function HomePage() {
           <div className="hero-inner">
             <div className="hero-content">
               <div className="hero-tag">
-                🌿 100% Fresh & Organic
+                🌿 100% Fresh & Organic · 📍 Pathri, Maharashtra
               </div>
               <h1>
                 Fresh Groceries<br />
@@ -37,8 +37,7 @@ export default function HomePage() {
                 Your Doorstep
               </h1>
               <p className="hero-desc">
-                Shop from over 500+ fresh products — vegetables, fruits, dairy, snacks and more.
-                Fast delivery within 60 minutes!
+                Shop from Suvidha Super Mall, Jawahar Nagar, Pathri — fresh vegetables, fruits, dairy, snacks and daily essentials delivered fast!
               </p>
               <div className="hero-actions">
                 <Link href="/products" className="btn-hero">
@@ -217,6 +216,71 @@ export default function HomePage() {
               >
                 Claim Offer →
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* VISIT OUR STORE */}
+        <section style={{ padding: '0 0 56px' }}>
+          <div className="container">
+            <div className="card" style={{ overflow: 'hidden', border: '1px solid var(--border)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', alignItems: 'stretch' }}>
+                <div style={{ padding: '36px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16 }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, width: 'fit-content', background: 'var(--primary-bg)', color: 'var(--primary)', padding: '6px 14px', borderRadius: 'var(--radius-full)', fontSize: '0.8rem', fontWeight: 700 }}>
+                    🏪 Visit Our Physical Store
+                  </div>
+                  <h2 style={{ fontFamily: 'Outfit', fontSize: '1.7rem', fontWeight: 800, color: 'var(--text)', lineHeight: 1.2 }}>
+                    Suvidha Super Mall
+                  </h2>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: '0.88rem' }}>
+                    <span style={{ background: '#FEF3C7', color: '#92400E', padding: '3px 10px', borderRadius: 'var(--radius-full)', fontWeight: 700 }}>
+                      ⭐ 4.1 (35+ Google Reviews)
+                    </span>
+                    <span style={{ color: 'var(--primary)', fontWeight: 600 }}>• Grocery Store & Delivery</span>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 4, fontSize: '0.92rem', color: 'var(--text2)' }}>
+                    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                      <span>📍</span>
+                      <div>
+                        <strong style={{ color: 'var(--text)', display: 'block' }}>Store Address</strong>
+                        <span>7C8H+JHQ, Bandarwada Rd, Jawahar Nagar,<br />Pathri, Maharashtra 431506</span>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                      <span>🕐</span>
+                      <div>
+                        <strong style={{ color: 'var(--text)', display: 'block' }}>Opening Hours</strong>
+                        <span>Open Daily · Closes 10:00 PM</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Suvidha+Super+Mall+7C8H%2BJHQ+Jawahar+Nagar+Pathri+Maharashtra+431506"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      🗺️ Get Directions
+                    </a>
+                    <Link href="/products" className="btn btn-outline">
+                      🛒 Order Online
+                    </Link>
+                  </div>
+                </div>
+
+                <div style={{ minHeight: 300, background: 'var(--surface2)', position: 'relative' }}>
+                  <iframe
+                    title="Suvidha Super Mall Location Map"
+                    src="https://maps.google.com/maps?q=Suvidha%20Super%20Mall%20Jawahar%20Nagar%20Pathri%20Maharashtra%20431506&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    style={{ border: 0, width: '100%', height: '100%', minHeight: 300, display: 'block' }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
