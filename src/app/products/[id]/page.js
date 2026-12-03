@@ -184,7 +184,7 @@ function ProductDetailContent() {
 
               {/* Delivery info */}
               <div style={{ display: 'flex', gap: 16, marginTop: 20, flexWrap: 'wrap' }}>
-                {['🚚 Free Delivery above ₹299', '↩️ 7-day Returns', '🔒 Secure Checkout'].map(t => (
+                {['🚚 Free Delivery on All Orders', '🕐 20–25 Min Delivery', '↩️ 7-day Returns', '🔒 Secure Checkout'].map(t => (
                   <span key={t} style={{ fontSize: '0.78rem', color: 'var(--text3)', display: 'flex', alignItems: 'center', gap: 4 }}>{t}</span>
                 ))}
               </div>

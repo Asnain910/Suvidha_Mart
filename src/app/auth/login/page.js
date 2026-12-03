@@ -34,10 +34,10 @@ function LoginForm() {
         <div style={{ fontSize: '4rem', marginBottom: 24 }}>🛒</div>
         <div className="auth-left-title">Suvidha Mart</div>
         <p className="auth-left-desc">
-          Fresh groceries, dairy, snacks and more — delivered to your door in just 60 minutes!
+          Fresh groceries, dairy, snacks and more — delivered to your door in just 20–25 minutes!
         </p>
         <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {[['🚚', 'Express Delivery', 'Get items in 60 min'], ['🌿', 'Fresh Guarantee', '100% fresh or full refund'], ['💰', 'Best Prices', 'Daily deals & discounts']].map(([icon, title, sub]) => (
+          {[['🚚', 'Express Delivery', 'Get items in 20–25 min'], ['🌿', 'Fresh Guarantee', '100% fresh or full refund'], ['💰', 'Best Prices', 'Daily deals & discounts']].map(([icon, title, sub]) => (
             <div key={title} style={{ display: 'flex', gap: 14, alignItems: 'center', background: 'rgba(255,255,255,0.1)', borderRadius: 'var(--radius-md)', padding: '12px 16px' }}>
               <span style={{ fontSize: '1.5rem' }}>{icon}</span>
               <div>

@@ -35,7 +35,7 @@ export default function CheckoutPage() {
   }, [items.length, success, router]);
 
   const MIN_ORDER_AMOUNT = 1000;
-  const deliveryFee = total >= 299 ? 0 : 49;
+  const deliveryFee = 0;
   const tax = Math.round(total * 0.05);
   const grandTotal = total + deliveryFee + tax;
   const meetsMinOrder = grandTotal > MIN_ORDER_AMOUNT;
@@ -96,7 +96,7 @@ export default function CheckoutPage() {
             Your order <strong style={{ color: 'var(--primary)' }}>#{orderId}</strong> has been placed.
           </p>
           <p style={{ color: 'var(--text3)', fontSize: '0.9rem', marginBottom: 32 }}>
-            You&apos;ll receive a confirmation soon. Estimated delivery in 60 minutes!
+            You&apos;ll receive a confirmation soon. Estimated delivery in 20–25 minutes!
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button onClick={() => router.push('/orders')} className="btn btn-primary btn-lg">Track My Order</button>
@@ -134,7 +134,7 @@ export default function CheckoutPage() {
                       📍 Delivery Details
                     </h3>
                     <p style={{ fontSize: '0.8rem', color: 'var(--text3)', marginBottom: 18 }}>
-                      Dispatched from Suvidha Super Mall, Jawahar Nagar, Pathri, Maharashtra 431506
+                      Dispatched from Suvidha Super Mall, Jawahar Nagar, Pathri, Maharashtra 431506 • Free delivery in 20–25 minutes
                     </p>
                     <div className="form-grid">
                       <div className="form-group">
@@ -213,7 +213,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className="summary-row"><span>Subtotal</span><span>₹{total}</span></div>
-                  <div className="summary-row"><span>Delivery</span><span style={{ color: deliveryFee === 0 ? 'var(--primary)' : 'inherit' }}>{deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`}</span></div>
+                  <div className="summary-row"><span>Delivery</span><span style={{ color: 'var(--primary)', fontWeight: 600 }}>FREE (20–25 min)</span></div>
                   <div className="summary-row"><span>GST (5%)</span><span>₹{tax}</span></div>
                   <div className="divider" />
                   <div className="summary-row total"><span>Grand Total</span><span>₹{grandTotal}</span></div>

@@ -12,7 +12,7 @@ export default function CartPage() {
   const router = useRouter();
 
   const MIN_ORDER_AMOUNT = 1000;
-  const deliveryFee = total >= 299 ? 0 : 49;
+  const deliveryFee = 0;
   const tax = Math.round(total * 0.05);
   const grandTotal = total + deliveryFee + tax;
   const meetsMinOrder = grandTotal > MIN_ORDER_AMOUNT;
@@ -115,7 +115,7 @@ export default function CartPage() {
                 <div style={{ background: 'var(--primary-bg)', border: '1px solid var(--primary-lighter)', borderRadius: 'var(--radius-md)', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span>✅</span>
                   <span style={{ fontSize: '0.88rem', color: 'var(--primary)', fontWeight: 600 }}>
-                    Minimum order above ₹1,000 met — FREE delivery unlocked!
+                    Free delivery on all orders (20–25 mins)!
                   </span>
                 </div>
               )}
@@ -129,8 +129,8 @@ export default function CartPage() {
                 <div className="summary-row"><span>Subtotal ({items.length} items)</span><span>₹{total}</span></div>
                 <div className="summary-row">
                   <span>Delivery Fee</span>
-                  <span style={{ color: deliveryFee === 0 ? 'var(--primary)' : 'inherit' }}>
-                    {deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`}
+                  <span style={{ color: 'var(--primary)', fontWeight: 600 }}>
+                    FREE (20–25 min)
                   </span>
                 </div>
                 <div className="summary-row"><span>GST (5%)</span><span>₹{tax}</span></div>

@@ -48,7 +48,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <div className="hero-stats">
-                {[['500+', 'Products'], ['60min', 'Delivery'], ['10K+', 'Customers'], ['4.9★', 'Rating']].map(([num, label]) => (
+                {[['500+', 'Products'], ['20–25 min', 'Delivery'], ['10K+', 'Customers'], ['4.9★', 'Rating']].map(([num, label]) => (
                   <div key={label} className="hero-stat">
                     <div className="hero-stat-num">{num}</div>
                     <div className="hero-stat-label">{label}</div>
@@ -60,7 +60,7 @@ export default function HomePage() {
             <div className="hero-visual">
               {[
                 { icon: '🥦', title: 'Fresh Vegetables', sub: 'Sourced daily from farms' },
-                { icon: '🚚', title: 'Fast Delivery', sub: 'Arrives in 60 minutes' },
+                { icon: '🚚', title: 'Fast Delivery', sub: 'Arrives in 20–25 minutes' },
                 { icon: '💚', title: 'Quality Guarantee', sub: 'Or we refund 100%' },
               ].map((card) => (
                 <div key={card.title} className="hero-card">
@@ -80,11 +80,11 @@ export default function HomePage() {
           <div className="container" style={{ padding: '0 24px' }}>
             <div style={{ display: 'flex', gap: 0, overflowX: 'auto' }}>
               {[
-                { icon: '🚚', title: 'Free Delivery', sub: 'On all orders above ₹1,000' },
+                { icon: '🚚', title: 'Free Delivery', sub: 'Free on all orders' },
                 { icon: '↩️', title: 'Easy Returns', sub: '7-day return policy' },
                 { icon: '💵', title: 'Cash on Delivery', sub: 'Pay when order arrives' },
                 { icon: '🌿', title: 'Fresh Guarantee', sub: '100% fresh or refund' },
-                { icon: '🕐', title: '60 Min Delivery', sub: 'Express delivery available' },
+                { icon: '🕐', title: '20–25 Min Delivery', sub: 'Express doorstep delivery' },
               ].map((s, i) => (
                 <div key={i} style={{
                   flex: '1 0 180px',

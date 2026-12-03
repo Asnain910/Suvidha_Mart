@@ -83,7 +83,7 @@ export async function POST(request) {
       (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0),
       0
     );
-    const expectedDeliveryFee = itemsSubtotal >= 299 ? 0 : 49;
+    const expectedDeliveryFee = 0;
     const expectedTax = Math.round(itemsSubtotal * 0.05);
     const expectedGrandTotal = itemsSubtotal + expectedDeliveryFee + expectedTax;
 

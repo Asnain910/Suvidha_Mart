@@ -8,7 +8,7 @@ export default function Footer() {
         <div>
           <div className="footer-brand-name">🛒 Suvidha Mart</div>
           <p className="footer-brand-desc">
-            Your trusted neighborhood grocery store, now at your fingertips. Fresh produce, daily essentials, and more — delivered to your door.
+            Your trusted neighborhood grocery store, now at your fingertips. Fresh produce, daily essentials, and more — free delivery on all orders in 20–25 minutes.
           </p>
           <div style={{ marginTop: 20, display: 'flex', gap: 10 }}>
             {['📘', '📷', '🐦', '▶️'].map((icon, i) => (
