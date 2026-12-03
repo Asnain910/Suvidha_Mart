@@ -37,7 +37,7 @@ export default function HomePage() {
                 Your Doorstep
               </h1>
               <p className="hero-desc">
-                Shop from Suvidha Super Mall, Jawahar Nagar, Pathri — fresh vegetables, fruits, dairy, snacks and daily essentials delivered fast!
+                Shop from Suvidha Mart, Teacher&apos;s Colony, Pathri — fresh vegetables, fruits, dairy, snacks and daily essentials delivered free in 20–25 minutes!
               </p>
               <div className="hero-actions">
                 <Link href="/products" className="btn-hero">
@@ -230,13 +230,13 @@ export default function HomePage() {
                     🏪 Visit Our Physical Store
                   </div>
                   <h2 style={{ fontFamily: 'Outfit', fontSize: '1.7rem', fontWeight: 800, color: 'var(--text)', lineHeight: 1.2 }}>
-                    Suvidha Super Mall
+                    Suvidha Mart
                   </h2>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: '0.88rem' }}>
-                    <span style={{ background: '#FEF3C7', color: '#92400E', padding: '3px 10px', borderRadius: 'var(--radius-full)', fontWeight: 700 }}>
-                      ⭐ 4.1 (35+ Google Reviews)
+                    <span style={{ background: 'var(--primary-bg)', color: 'var(--primary)', padding: '3px 10px', borderRadius: 'var(--radius-full)', fontWeight: 700 }}>
+                      🛒 Grocery Store
                     </span>
-                    <span style={{ color: 'var(--primary)', fontWeight: 600 }}>• Grocery Store & Delivery</span>
+                    <span style={{ color: 'var(--primary)', fontWeight: 600 }}>• Free Home Delivery (20–25 min)</span>
                   </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 4, fontSize: '0.92rem', color: 'var(--text2)' }}>
@@ -244,21 +244,21 @@ export default function HomePage() {
                       <span>📍</span>
                       <div>
                         <strong style={{ color: 'var(--text)', display: 'block' }}>Store Address</strong>
-                        <span>7C8H+JHQ, Bandarwada Rd, Jawahar Nagar,<br />Pathri, Maharashtra 431506</span>
+                        <span>7C7M+FFQ, Main Rd, Teacher&apos;s Colony,<br />Pathri, Maharashtra 431506</span>
                       </div>
                     </div>
                     <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                      <span>🕐</span>
+                      <span>📞</span>
                       <div>
-                        <strong style={{ color: 'var(--text)', display: 'block' }}>Opening Hours</strong>
-                        <span>Open Daily · Closes 10:00 PM</span>
+                        <strong style={{ color: 'var(--text)', display: 'block' }}>Phone</strong>
+                        <a href="tel:+918177999111" style={{ color: 'var(--primary)', fontWeight: 600 }}>081779 99111</a>
                       </div>
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
                     <a
-                      href="https://www.google.com/maps/search/?api=1&query=Suvidha+Super+Mall+7C8H%2BJHQ+Jawahar+Nagar+Pathri+Maharashtra+431506"
+                      href="https://www.google.com/maps/search/?api=1&query=19.263639,76.433707"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary"
@@ -273,8 +273,8 @@ export default function HomePage() {
 
                 <div style={{ minHeight: 300, background: 'var(--surface2)', position: 'relative' }}>
                   <iframe
-                    title="Suvidha Super Mall Location Map"
-                    src="https://maps.google.com/maps?q=Suvidha%20Super%20Mall%20Jawahar%20Nagar%20Pathri%20Maharashtra%20431506&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    title="Suvidha Mart Location Map"
+                    src="https://maps.google.com/maps?q=19.263639,76.433707+(Suvidha%20Mart)&t=&z=17&ie=UTF8&iwloc=&output=embed"
                     style={{ border: 0, width: '100%', height: '100%', minHeight: 300, display: 'block' }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"

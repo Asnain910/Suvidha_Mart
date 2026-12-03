@@ -6,9 +6,9 @@ import { OrderProvider } from '@/context/OrderContext';
 import { ProductProvider } from '@/context/ProductContext';
 
 export const metadata = {
-  title: 'Suvidha Mart (Suvidha Super Mall) — Fresh Groceries in Pathri, Maharashtra',
-  description: 'Order fresh groceries, dairy, snacks, and household essentials online from Suvidha Mart (Suvidha Super Mall), Jawahar Nagar, Pathri, Maharashtra 431506.',
-  keywords: 'grocery, online grocery, Suvidha Mart, Suvidha Super Mall, Pathri, Maharashtra 431506, Jawahar Nagar',
+  title: 'Suvidha Mart — Fresh Groceries in Teacher’s Colony, Pathri, Maharashtra',
+  description: 'Order fresh groceries, dairy, snacks, and household essentials online from Suvidha Mart, Teacher’s Colony, Pathri, Maharashtra 431506. Free delivery in 20–25 minutes.',
+  keywords: 'grocery, online grocery, Suvidha Mart, Pathri, Maharashtra 431506, Teacher Colony',
 };
 
 export default function RootLayout({ children }) {

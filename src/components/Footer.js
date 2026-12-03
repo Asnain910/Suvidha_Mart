@@ -47,17 +47,17 @@ export default function Footer() {
         <div>
           <p className="footer-title">Contact Us</p>
           <div className="footer-links">
-            <span className="footer-link">🏪 Suvidha Super Mall</span>
+            <span className="footer-link">🏪 Suvidha Mart</span>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Suvidha+Super+Mall+7C8H%2BJHQ+Jawahar+Nagar+Pathri+Maharashtra+431506"
+              href="https://www.google.com/maps/search/?api=1&query=19.263639,76.433707"
               target="_blank"
               rel="noopener noreferrer"
               className="footer-link"
               style={{ lineHeight: 1.5 }}
             >
-              📍 7C8H+JHQ, Bandarwada Rd, Jawahar Nagar, Pathri, Maharashtra 431506
+              📍 7C7M+FFQ, Main Rd, Teacher&apos;s Colony, Pathri, Maharashtra 431506
             </a>
-            <span className="footer-link">🕐 Open Daily · Closes 10 PM</span>
+            <a href="tel:+918177999111" className="footer-link">📞 081779 99111</a>
             <span className="footer-link">✉️ hello@suvidhamart.com</span>
           </div>
         </div>

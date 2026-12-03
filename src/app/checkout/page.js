@@ -134,7 +134,7 @@ export default function CheckoutPage() {
                       📍 Delivery Details
                     </h3>
                     <p style={{ fontSize: '0.8rem', color: 'var(--text3)', marginBottom: 18 }}>
-                      Dispatched from Suvidha Super Mall, Jawahar Nagar, Pathri, Maharashtra 431506 • Free delivery in 20–25 minutes
+                      Dispatched from Suvidha Mart, Teacher&apos;s Colony, Pathri, Maharashtra 431506 • Free delivery in 20–25 minutes
                     </p>
                     <div className="form-grid">
                       <div className="form-group">
@@ -150,7 +150,7 @@ export default function CheckoutPage() {
                     </div>
                     <div className="form-group">
                       <label className="form-label">Full Address *</label>
-                      <textarea className="form-input" rows={3} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} placeholder="House no, Street, Area (e.g., Jawahar Nagar, Bandarwada Rd)..." />
+                      <textarea className="form-input" rows={3} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} placeholder="House no, Street, Area (e.g., Teacher's Colony, Main Rd)..." />
                       {errors.address && <p className="form-error">{errors.address}</p>}
                     </div>
                     <div className="form-grid">
